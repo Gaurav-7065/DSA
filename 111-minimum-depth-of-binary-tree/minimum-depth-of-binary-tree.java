@@ -15,15 +15,28 @@
  */
 class Solution {
     public int minDepth(TreeNode root) {
+        int minlevel=1;
         if(root==null)return 0;
-        if(root.left==null&&root.right==null)return 1;
-        
-        return 1+Math.min(solve(root.left),solve(root.right));
+        Queue<TreeNode>q=new LinkedList<>();
+        q.add(root);
+
+        while(!q.isEmpty()){
+            int size=q.size();
+
+            for(int i=0;i<size;i++){
+                TreeNode node=q.poll();
+
+                if(node.left==null&&node.right==null)return minlevel;
+                if(node.left!=null){
+                    q.add(node.left);
+                }
+                if(node.right!=null){
+                    q.add(node.right);
+                }
+            }
+            minlevel++;
+        }
+        return minlevel;
     }
-    public int solve(TreeNode root){
-        if(root==null)return (int)1e9;
-        if(root.left==null&&root.right==null)return 1;
-        
-        return 1+Math.min(solve(root.left),solve(root.right));
-    }
+   
 }
