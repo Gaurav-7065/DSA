@@ -7,9 +7,9 @@ class Solution {
            dp[n-2]=Math.max(nums[n-2],nums[n-1]);
         }
         for(int i=n-3;i>=0;i--){
-            if(i+2<n){
+            
                 dp[i]=Math.max(nums[i]+dp[i+2],dp[i+1]);
-            }
+            
             
         }
         return dp[0];
